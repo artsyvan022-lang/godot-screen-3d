@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cywyumrkql7v4"]
+
+[ext_resource type="Script" uid="uid://bvl3d14hcfqfm" path="res://addons/screen_3d/screen_3d.gd" id="1_2mi28"]
+[ext_resource type="Script" uid="uid://djhbv6rrmnci3" path="res://demo/camera_3d.gd" id="1_7cw8b"]
+[ext_resource type="PackedScene" uid="uid://bn60pwl4pemtd" path="res://demo/control_demo.tscn" id="2_g1usf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7cw8b"]
+
+[sub_resource type="Sky" id="Sky_lefje"]
+sky_material = SubResource("ProceduralSkyMaterial_7cw8b")
+
+[sub_resource type="Environment" id="Environment_lefje"]
+background_mode = 2
+sky = SubResource("Sky_lefje")
+
+[node name="Screen3DDemo" type="Node3D" unique_id=1252697215]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=414042414]
+environment = SubResource("Environment_lefje")
+
+[node name="SampleScreen" type="CSGBox3D" parent="." unique_id=1762774432]
+size = Vector3(1.28, 0.72, 0.01)
+
+[node name="Screen3D" type="Node3D" parent="SampleScreen" unique_id=1418393398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008)
+script = ExtResource("1_2mi28")
+metadata/_custom_type_script = "uid://bvl3d14hcfqfm"
+
+[node name="SubViewport" type="SubViewport" parent="SampleScreen/Screen3D" unique_id=192880463]
+disable_3d = true
+own_world_3d = true
+transparent_bg = true
+gui_embed_subwindows = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="ControlDemo" parent="SampleScreen/Screen3D/SubViewport" unique_id=499304971 instance=ExtResource("2_g1usf")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=484708946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
+script = ExtResource("1_7cw8b")
+max_tilt_degrees = 3.0
