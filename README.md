@@ -20,7 +20,7 @@
 - One-Node Setup: Excluding the SubViewport and Control, Screen3D already builds the 3d mesh, material, and Area3D collisions.
 - Full 2D UI Support: Works with Buttons, ScrollContainers, OptionButtons, TextEdits, and etc. (From what I know, no promises! :D)
 - Off-Screen Slider Dragging: Allows for the slider to be dragged even if the mouse slips away from the viewport.
-- PC and Mobile Ready: Considers Mobile users, how sweet!
+- PC and Mobile Ready: Desktop mouse clicks and mobile touch and drags are supported (from what I have tested)
 - Live Editor Preview: You can see the changes in the editor (through the @tool annotation!)
 
 ---
