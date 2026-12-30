@@ -306,7 +306,3 @@ func _forward_mouse_event(event: InputEventMouse, pos_2d: Vector2) -> void:
 func _push_to_viewport(ev: InputEvent) -> void:
 	if is_inside_tree() and not is_queued_for_deletion() and _viewport and _viewport.is_inside_tree() and not _viewport.is_queued_for_deletion():
 		_viewport.push_input(ev)
-
-func _push_to_viewport(ev: InputEvent) -> void:
-	if is_inside_tree() and not is_queued_for_deletion() and _viewport and _viewport.is_inside_tree() and not _viewport.is_queued_for_deletion():
-		_viewport.push_input(ev)
