@@ -1,0 +1,10 @@
+# Normalize line endings for all files that Git considers text files.
+* text=auto eol=lf
+
+# Ignore everything by default when creating a release archive
+/**        export-ignore
+
+# Only include the addons folder and LICENSE file
+/addons    !export-ignore
+/addons/** !export-ignore
+/LICENSE   !export-ignore
